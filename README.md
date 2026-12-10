@@ -93,6 +93,10 @@ katalepsis report open --cwd path/to/your-app
 
 `init` checks that Playwright is installed and prints the config snippet if it's missing. `run` accepts `--grep`, `--project` (repeatable), `--config`, `--timeout`, `--out`, `--install-browsers` and `--preview-commit`. If a browser can't start, the run is blocked and katalepsis tells you to add `--install-browsers`. No AI key is involved. If your Playwright config doesn't read `KATALEPSIS_BASE_URL`, `run` warns before it starts, since the tests would probably hit the `baseURL` in the config instead of the preview.
 
+### Using an externally managed browser
+
+`run` uses the project's Playwright fixtures, so an existing browser can be supplied by the project instead of being launched by katalepsis. A Chromium CDP smoke check with an owned, disposable [Cloudbrowser session](https://cloudbrowser.tv/docs/connections) and a static local fixture produced one passing check and one deliberately failing check, including a screenshot and trace for the failure. This was a report-ingestion check, not a full provider integration or a video-recording test. See [the fixture notes](docs/remote-browser.md) for the limits and how to repeat it with an owned browser.
+
 Each run folder can be zipped and attached to the pull request as it is:
 
 ```text
